@@ -8,9 +8,7 @@ import {
   getAllIndustrySlugs,
 } from "@/content/industries";
 import { PageHeader } from "@/components/shared/page-header";
-import { Container, Section } from "@/components/ui/section";
-import { Badge } from "@/components/ui/card";
-import { DynamicIcon } from "@/components/shared/dynamic-icon";
+import { DetailContent } from "@/components/shared/detail-content";
 import { FinalCTA } from "@/components/home/final-cta";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,32 +46,13 @@ export default async function IndustryDetailPage({ params }: Props) {
       <PageHeader
         title={industry.title}
         description={industry.shortDescription}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Industries", href: "/industries" },
-          { label: industry.title },
-        ]}
       />
-      <Section>
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            <div className="mb-8 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-muted text-brand-primary">
-              <DynamicIcon name={industry.icon} className="h-7 w-7" />
-            </div>
-            <p className="text-lg leading-relaxed text-text-secondary">
-              {industry.description}
-            </p>
-            <h2 className="mt-10 text-xl font-semibold text-text-primary">
-              What we can build
-            </h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {industry.capabilities.map((cap) => (
-                <Badge key={cap}>{cap}</Badge>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <DetailContent
+        icon={industry.icon}
+        description={industry.description}
+        listTitle="What we can build"
+        items={industry.capabilities}
+      />
       <FinalCTA />
     </>
   );

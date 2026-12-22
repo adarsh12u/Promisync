@@ -1,4 +1,5 @@
 import { createMetadata } from "@/lib/seo/metadata";
+import { siteConfig } from "@/lib/config/site";
 import { PageHeader, Prose } from "@/components/shared/page-header";
 import { Container, Section } from "@/components/ui/section";
 
@@ -14,11 +15,10 @@ export default function PrivacyPage() {
       <PageHeader
         title="Privacy Policy"
         description="Last updated: January 2026"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
       />
       <Section>
         <Container>
-          <Prose className="mx-auto max-w-3xl">
+          <Prose className="max-w-3xl">
             <h2>Introduction</h2>
             <p>
               Promisync (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) respects your privacy.
@@ -59,13 +59,13 @@ export default function PrivacyPage() {
             <h2>Your Rights</h2>
             <p>
               Depending on your location, you may have rights to access, correct,
-              or delete your personal information. Contact us at hello@promisync.com
+              or delete your personal information. Contact us at {siteConfig.email}
               to exercise these rights.
             </p>
             <h2>Contact</h2>
             <p>
               If you have questions about this Privacy Policy, please contact us
-              at hello@promisync.com.
+              at {siteConfig.email}.
             </p>
           </Prose>
         </Container>

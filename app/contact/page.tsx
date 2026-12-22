@@ -1,66 +1,119 @@
 import { createMetadata } from "@/lib/seo/metadata";
-import { siteConfig } from "@/lib/config/site";
-import { PageHeader } from "@/components/shared/page-header";
-import { Container, Section } from "@/components/ui/section";
+import { fullAddress, siteConfig } from "@/lib/config/site";
+import { getUpcomingSlots } from "@/lib/booking-slots";
 import { ContactForm } from "@/components/contact/contact-form";
+import { MaterialIcon } from "@/components/shared/material-icon";
+import { StatusPill } from "@/components/shared/status-pill";
+import { Container } from "@/components/ui/section";
 
 export const metadata = createMetadata({
-  title: "Contact — Promisync",
+  title: "Book a Consultation — Promisync",
   description:
-    "Start a conversation with Promisync about your next software project. Tell us what you're building and we'll help you figure out the next step.",
+    "Book a 30-minute consultation with a Promisync lead engineer. Pick a focus area and time slot, and share your project context.",
   path: "/contact",
 });
 
+// Rebuilt hourly so the offered time slots stay in the future.
+export const revalidate = 3600;
+
+const agenda = [
+  "Bottleneck & compliance review of your current cloud, e-commerce, healthcare, or AI stack.",
+  "Concrete target architecture diagram and milestone timeline (2–4 week sprint plan).",
+  "Transparent fixed-scope or dedicated-squad pricing with contracted SLA terms.",
+];
+
+const channelLabel =
+  "text-xs font-semibold tracking-[0.25px] text-text-primary";
+const channelMono =
+  "font-mono text-[13px] font-bold leading-[18px] tracking-[0.25px]";
+
 export default function ContactPage() {
   return (
-    <>
-      <PageHeader
-        title="Let's build something great."
-        description="Tell us about your project, timeline, and goals. We'll get back to you within one business day."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
-      />
-      <Section>
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-5">
-            <div className="lg:col-span-2">
-              <h2 className="text-xl font-semibold text-text-primary">
-                Get in touch
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-                Whether you have a detailed project brief or just an idea worth
-                exploring, we&apos;d love to hear from you.
-              </p>
-              <div className="mt-8 space-y-4">
-                <div>
-                  <p className="text-sm font-medium text-text-primary">Email</p>
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="mt-1 text-sm text-brand-primary hover:underline"
-                  >
-                    {siteConfig.email}
-                  </a>
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-text-primary">LinkedIn</p>
-                  <a
-                    href={siteConfig.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 text-sm text-brand-primary hover:underline"
-                  >
-                    {siteConfig.name} on LinkedIn
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div className="lg:col-span-3">
-              <div className="rounded-2xl border border-border bg-bg-card p-6 md:p-8">
-                <ContactForm />
-              </div>
-            </div>
+    <section className="py-12 md:py-16">
+      <Container className="grid items-start gap-8 lg:grid-cols-12">
+        <div className="animate-rise flex flex-col gap-6 lg:col-span-7">
+          <div className="flex flex-col gap-2">
+            <StatusPill>Principal Architects Available This Week</StatusPill>
+            <h1 className="text-balance text-[28px] font-semibold leading-[34px] tracking-[-0.5px] text-text-primary md:text-[40px] md:leading-[46px] md:tracking-[-1px]">
+              Book a consultation.
+            </h1>
+            <p className="max-w-prose text-pretty text-[15px] leading-6 text-text-secondary">
+              Select your target domain or IT service, pick a 30-minute time
+              slot, and share your project context. You will meet directly with a
+              lead engineer.
+            </p>
           </div>
-        </Container>
-      </Section>
-    </>
+          <ContactForm slots={getUpcomingSlots()} />
+        </div>
+
+        <aside className="animate-rise flex [animation-delay:150ms] flex-col gap-6 lg:col-span-5">
+          <article className="flex flex-col gap-4 rounded-xl border border-border bg-bg-card p-6 shadow-xs">
+            <h2 className="text-xl font-semibold leading-7 tracking-[-0.15px] text-text-primary">
+              Direct engineering channels
+            </h2>
+            <div className="flex items-start gap-3">
+              <MaterialIcon
+                name="mail"
+                className="h-6 w-6 shrink-0 text-brand-primary"
+              />
+              <div className="flex flex-col">
+                <span className={channelLabel}>Architecture &amp; Scoping</span>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className={`${channelMono} text-brand-primary hover:underline`}
+                >
+                  {siteConfig.email}
+                </a>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <MaterialIcon
+                name="support_agent"
+                className="h-6 w-6 shrink-0 text-brand-secondary"
+              />
+              <div className="flex flex-col">
+                <span className={channelLabel}>
+                  24/7 NOC &amp; Incident Desk
+                </span>
+                <span className={`${channelMono} text-text-secondary`}>
+                  &lt; 12 min P1 SLA · US / EU / AP
+                </span>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <MaterialIcon
+                name="location_on"
+                className="h-6 w-6 shrink-0 text-brand-primary"
+              />
+              <div className="flex flex-col">
+                <span className={channelLabel}>Our Office</span>
+                <address className="text-[13px] not-italic leading-5 text-text-secondary">
+                  {fullAddress}
+                </address>
+              </div>
+            </div>
+          </article>
+
+          <article className="flex flex-col gap-4 rounded-xl border border-border bg-bg-secondary p-6">
+            <h2 className="text-xl font-semibold leading-7 tracking-[-0.15px] text-text-primary">
+              What we cover in 30 minutes
+            </h2>
+            <ul className="flex flex-col gap-3">
+              {agenda.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <MaterialIcon
+                    name="check"
+                    className="-mr-1 h-4 w-4 shrink-0 text-brand-primary"
+                  />
+                  <span className="text-[13px] leading-5 text-text-secondary">
+                    {item}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </aside>
+      </Container>
+    </section>
   );
 }

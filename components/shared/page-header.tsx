@@ -1,45 +1,21 @@
-import Link from "next/link";
 import { Container } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
 export function PageHeader({
   title,
   description,
-  breadcrumbs,
 }: {
   title: string;
   description?: string;
-  breadcrumbs?: { label: string; href?: string }[];
 }) {
   return (
-    <section className="border-b border-border bg-bg-secondary/50 pt-28 pb-16 md:pt-36 md:pb-20">
+    <section className="border-b border-border bg-bg-secondary py-12 md:py-20">
       <Container>
-        {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-2 text-sm text-text-muted">
-              {breadcrumbs.map((crumb, i) => (
-                <li key={crumb.label} className="flex items-center gap-2">
-                  {i > 0 && <span aria-hidden="true">/</span>}
-                  {crumb.href ? (
-                    <Link
-                      href={crumb.href}
-                      className="transition-colors hover:text-text-secondary"
-                    >
-                      {crumb.label}
-                    </Link>
-                  ) : (
-                    <span className="text-text-secondary">{crumb.label}</span>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
-        <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-text-primary md:text-5xl">
+        <h1 className="animate-rise max-w-3xl text-balance text-[32px] font-bold leading-[38px] tracking-[-0.75px] text-text-primary md:text-[56px] md:leading-[62px] md:tracking-[-1.5px]">
           {title}
         </h1>
         {description && (
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-text-secondary md:text-xl">
+          <p className="animate-rise mt-4 [animation-delay:100ms] max-w-2xl text-lg leading-7 text-text-secondary">
             {description}
           </p>
         )}

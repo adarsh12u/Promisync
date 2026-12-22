@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export function Reveal({
@@ -12,15 +12,9 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
-      className={className}
+      className={cn("reveal-item", className)}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
@@ -38,12 +32,6 @@ export function Stagger({
   children: React.ReactNode;
   className?: string;
 }) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={className}
@@ -69,7 +57,7 @@ export function StaggerItem({
 }) {
   return (
     <motion.div
-      className={cn(className)}
+      className={cn("reveal-item", className)}
       variants={{
         hidden: { opacity: 0, y: 20 },
         show: {

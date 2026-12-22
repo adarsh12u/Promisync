@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Instrument_Sans, Space_Grotesk, Space_Mono } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/theme/theme-provider";
@@ -9,15 +9,27 @@ import { organizationSchema, websiteSchema } from "@/lib/seo/structured-data";
 import { JsonLd } from "@/components/seo/json-ld";
 import "./globals.css";
 
-const inter = Inter({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-instrument-sans",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const spaceMono = Space_Mono({
+  subsets: ["latin"],
+  variable: "--font-space-mono",
+  display: "swap",
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = createMetadata({
-  title: "Promisync — Software Development & Product Engineering",
+  title: "Promisync — IT Services & Software Products",
   description: siteConfig.description,
   path: "/",
 });
@@ -33,9 +45,16 @@ const themeScript = `
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${instrumentSans.variable} ${spaceGrotesk.variable} ${spaceMono.variable} h-full`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <noscript>
+          <style>{`.reveal-item{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </head>
       <body className="flex min-h-full flex-col antialiased">

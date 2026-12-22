@@ -1,4 +1,5 @@
 import { createMetadata } from "@/lib/seo/metadata";
+import { siteConfig } from "@/lib/config/site";
 import { PageHeader, Prose } from "@/components/shared/page-header";
 import { Container, Section } from "@/components/ui/section";
 
@@ -14,11 +15,10 @@ export default function TermsPage() {
       <PageHeader
         title="Terms of Service"
         description="Last updated: January 2026"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Terms of Service" }]}
       />
       <Section>
         <Container>
-          <Prose className="mx-auto max-w-3xl">
+          <Prose className="max-w-3xl">
             <h2>Agreement to Terms</h2>
             <p>
               By accessing and using the Promisync website, you agree to be
@@ -64,7 +64,7 @@ export default function TermsPage() {
             </p>
             <h2>Contact</h2>
             <p>
-              For questions about these Terms, contact us at hello@promisync.com.
+              For questions about these Terms, contact us at {siteConfig.email}.
             </p>
           </Prose>
         </Container>

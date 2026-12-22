@@ -19,7 +19,6 @@ export default function InsightsPage() {
       <PageHeader
         title="Insights on building great software."
         description="Perspectives on product engineering, modern development practices, and building technology that lasts."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights" }]}
       />
       <Section>
         <Container>

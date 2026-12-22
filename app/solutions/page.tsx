@@ -21,7 +21,6 @@ export default function SolutionsPage() {
       <PageHeader
         title="Software built around your business."
         description="Whether you're launching a startup, scaling a growing business, or transforming enterprise operations — we adapt to your needs."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Solutions" }]}
       />
       <Section>
         <Container>

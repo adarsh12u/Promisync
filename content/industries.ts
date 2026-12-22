@@ -10,7 +10,7 @@ export type Industry = {
 export const industries: Industry[] = [
   {
     slug: "healthcare",
-    title: "Healthcare",
+    title: "Healthcare & Clinics",
     shortDescription: "Digital solutions for healthcare organizations and health tech.",
     description:
       "We build software for healthcare organizations and health technology companies — with attention to usability, data security, and regulatory considerations.",
@@ -38,7 +38,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "ecommerce",
-    title: "E-commerce",
+    title: "E-Commerce & Retail",
     shortDescription: "Commerce platforms and retail technology.",
     description:
       "We build e-commerce platforms and retail technology that drive conversions, streamline operations, and scale with your business.",
@@ -52,7 +52,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "saas",
-    title: "SaaS",
+    title: "SaaS & Startups",
     shortDescription: "Subscription platforms and B2B software products.",
     description:
       "We specialize in building SaaS products — from multi-tenant architecture to billing integration, onboarding flows, and analytics dashboards.",
@@ -80,7 +80,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "education",
-    title: "Education",
+    title: "Education & Training",
     shortDescription: "EdTech platforms and learning management systems.",
     description:
       "We create educational technology that makes learning accessible, engaging, and measurable — for institutions, startups, and corporate training.",

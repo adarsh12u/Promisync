@@ -19,11 +19,10 @@ export default function AboutPage() {
       <PageHeader
         title="We're building more than software."
         description="Promisync was created with a simple belief: great software should make ambitious ideas possible."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
       />
       <Section>
         <Container>
-          <div className="mx-auto max-w-3xl space-y-6 text-lg leading-relaxed text-text-secondary">
+          <div className="max-w-3xl space-y-6 text-lg leading-relaxed text-text-secondary">
             <p>
               We combine engineering, product thinking, design, and collaboration
               to help companies build technology they can rely on.

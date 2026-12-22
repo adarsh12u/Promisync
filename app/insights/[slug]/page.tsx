@@ -69,15 +69,10 @@ export default async function InsightDetailPage({ params }: Props) {
       <PageHeader
         title={article.title}
         description={article.excerpt}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Insights", href: "/insights" },
-          { label: article.title },
-        ]}
       />
       <Section>
         <Container>
-          <article className="mx-auto max-w-3xl">
+          <article className="max-w-3xl">
             <div className="mb-8 flex items-center gap-3">
               <Badge>{article.category}</Badge>
               <time

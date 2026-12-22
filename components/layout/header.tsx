@@ -3,156 +3,99 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { siteConfig, navLinks } from "@/lib/config/site";
+import { navLinks } from "@/lib/config/site";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { Logo } from "@/components/shared/logo";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
     };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
   return (
-    <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          scrolled
-            ? "border-b border-border bg-header-bg/95 shadow-[var(--shadow-header-scrolled)] backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent"
-        )}
+    <header className="sticky top-0 z-50 border-b border-border bg-header-bg">
+      <nav
+        className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-4 md:px-6"
+        aria-label="Main navigation"
       >
-        <nav
-          className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-6 px-5 sm:px-6 lg:px-8"
-          aria-label="Main navigation"
-        >
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-primary to-brand-secondary shadow-md shadow-brand-primary/25">
-              <span className="text-sm font-bold text-white">P</span>
-            </span>
-            <span className="text-base font-semibold tracking-tight text-text-primary">
-              {siteConfig.name}
-            </span>
-          </Link>
+        <Link href="/" className="flex shrink-0 rounded-sm">
+          <Logo />
+        </Link>
 
-          <ul className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link) => {
-              const isActive = pathname.startsWith(link.href);
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={cn(
-                      "inline-flex h-9 items-center px-3 text-sm font-medium transition-colors",
-                      isActive
-                        ? "text-text-primary"
-                        : "text-text-secondary hover:text-text-primary"
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+        <ul className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+                className="relative block text-sm font-semibold tracking-[0.1px] text-text-secondary transition-colors hover:text-brand-primary after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-primary after:transition-transform after:duration-200 hover:after:scale-x-100 aria-[current=page]:text-brand-primary"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-          <div className="hidden items-center gap-2 lg:flex">
-            <ThemeToggle />
-            <Button href="/contact" size="sm" className="h-9">
-              Let&apos;s Talk
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
-
-          <div className="flex items-center gap-2 lg:hidden">
-            <ThemeToggle />
-            <button
-              type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-border bg-bg-card text-text-primary transition-colors hover:bg-surface-hover"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-menu"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            >
-              {mobileOpen ? (
-                <X className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Menu className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        </nav>
-      </header>
+        <div className="flex items-center gap-2 md:gap-3">
+          <Button href="/contact" size="sm" className="max-[359px]:hidden">
+            <span className="sm:hidden">Book a Call</span>
+            <span className="hidden sm:inline">Book a Consultation</span>
+          </Button>
+          <button
+            type="button"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-bg-card text-text-primary transition-colors hover:bg-surface-hover md:hidden"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          >
+            {mobileOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </nav>
 
       <div
         id="mobile-menu"
         className={cn(
-          "fixed inset-x-0 top-16 z-40 border-b border-border bg-header-bg backdrop-blur-xl transition-all duration-300 lg:hidden",
-          mobileOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none -translate-y-2 opacity-0"
+          "absolute inset-x-0 top-full border-b border-border bg-header-bg px-4 py-4 shadow-sm md:hidden",
+          !mobileOpen && "hidden"
         )}
-        aria-hidden={!mobileOpen}
       >
-        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto px-5 py-6">
-          <ul className="space-y-1">
-            {navLinks.map((link) => {
-              const isActive = pathname.startsWith(link.href);
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      "flex min-h-[44px] items-center rounded-xl px-4 text-base font-medium transition-colors",
-                      isActive
-                        ? "bg-surface-muted text-text-primary"
-                        : "text-text-secondary hover:bg-surface-hover hover:text-text-primary"
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-4 border-t border-border pt-4">
-            <Button
-              href="/contact"
-              className="w-full"
-              onClick={() => setMobileOpen(false)}
-            >
-              Let&apos;s Talk
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
-        </div>
+        <ul>
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-11 items-center text-base font-semibold text-text-secondary transition-colors hover:text-brand-primary"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Button
+          href="/contact"
+          className="mt-3 w-full"
+          onClick={() => setMobileOpen(false)}
+        >
+          Book a Consultation
+        </Button>
       </div>
-
-      <div
-        className={cn(
-          "fixed inset-0 z-30 bg-black/25 backdrop-blur-sm transition-opacity duration-300 lg:hidden dark:bg-black/50",
-          mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
-        )}
-        aria-hidden="true"
-        onClick={() => setMobileOpen(false)}
-      />
-    </>
+    </header>
   );
 }

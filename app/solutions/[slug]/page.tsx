@@ -8,9 +8,7 @@ import {
   getAllSolutionSlugs,
 } from "@/content/solutions";
 import { PageHeader } from "@/components/shared/page-header";
-import { Container, Section } from "@/components/ui/section";
-import { Badge } from "@/components/ui/card";
-import { DynamicIcon } from "@/components/shared/dynamic-icon";
+import { DetailContent } from "@/components/shared/detail-content";
 import { FinalCTA } from "@/components/home/final-cta";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,32 +46,13 @@ export default async function SolutionDetailPage({ params }: Props) {
       <PageHeader
         title={solution.title}
         description={solution.shortDescription}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Solutions", href: "/solutions" },
-          { label: solution.title },
-        ]}
       />
-      <Section>
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            <div className="mb-8 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-secondary/10 text-brand-secondary">
-              <DynamicIcon name={solution.icon} className="h-7 w-7" />
-            </div>
-            <p className="text-lg leading-relaxed text-text-secondary">
-              {solution.description}
-            </p>
-            <h2 className="mt-10 text-xl font-semibold text-text-primary">
-              How we help
-            </h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {solution.highlights.map((highlight) => (
-                <Badge key={highlight}>{highlight}</Badge>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <DetailContent
+        icon={solution.icon}
+        description={solution.description}
+        listTitle="How we help"
+        items={solution.highlights}
+      />
       <FinalCTA />
     </>
   );

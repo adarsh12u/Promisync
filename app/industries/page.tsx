@@ -19,7 +19,6 @@ export default function IndustriesPage() {
       <PageHeader
         title="Technology that adapts to your world."
         description="Areas we can build for — tailored solutions across diverse industries and business contexts."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Industries" }]}
       />
       <Section>
         <Container>

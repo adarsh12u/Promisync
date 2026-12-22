@@ -47,21 +47,16 @@ export default async function WorkDetailPage({ params }: Props) {
       <PageHeader
         title={project.title}
         description={project.description}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Work", href: "/work" },
-          { label: project.title },
-        ]}
       />
       <Section>
         <Container>
-          <div className="mx-auto max-w-3xl">
+          <div className="max-w-3xl">
             {project.isPlaceholder && (
-              <div className="mb-8 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-400">
+              <div className="mb-8 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-brand-secondary">
                 {project.placeholderNote}
               </div>
             )}
-            <div className="mb-8 flex aspect-[16/9] items-center justify-center rounded-2xl bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10">
+            <div className="mb-8 flex aspect-[16/9] items-center justify-center rounded-2xl border border-border bg-bg-muted">
               <span className="text-6xl font-bold text-brand-primary/20">
                 {project.title.charAt(0)}
               </span>

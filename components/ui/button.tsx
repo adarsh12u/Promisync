@@ -2,22 +2,24 @@ import { cn } from "@/lib/utils";
 import { forwardRef, type ButtonHTMLAttributes, type AnchorHTMLAttributes } from "react";
 import Link from "next/link";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "tonal" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-lg shadow-brand-primary/20 hover:shadow-brand-primary/30 hover:-translate-y-0.5",
+    "bg-brand-primary text-on-brand hover:bg-brand-primary-hover",
   secondary:
-    "border border-border bg-transparent text-text-primary hover:border-brand-primary/40 hover:bg-surface-hover",
+    "border border-border bg-bg-card text-text-primary hover:bg-bg-secondary",
+  tonal:
+    "border border-border bg-bg-secondary text-text-primary hover:border-brand-primary",
   ghost:
     "text-text-secondary hover:text-text-primary hover:bg-surface-hover",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-6 text-sm",
-  lg: "h-12 px-8 text-base",
+  sm: "px-4 py-2 text-sm",
+  md: "px-5 py-2.5 text-sm",
+  lg: "min-h-12 px-6 py-3 text-base",
 };
 
 type BaseProps = {
@@ -43,7 +45,7 @@ export const Button = forwardRef<
   ref
 ) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-[10px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-[0.1px] transition duration-150 ease-out motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary disabled:pointer-events-none disabled:opacity-50",
     variantStyles[variant],
     sizeStyles[size],
     className

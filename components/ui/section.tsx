@@ -12,7 +12,7 @@ export function Container({
   return (
     <Component
       className={cn(
-        "mx-auto w-full max-w-[1240px] px-5 sm:px-6 lg:px-8",
+        "mx-auto w-full max-w-[1240px] px-4 md:px-6",
         className
       )}
     >
@@ -47,7 +47,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "relative overflow-hidden py-20 md:py-28",
+        "relative overflow-hidden py-16 md:py-24",
         toneClass[tone],
         className
       )}
@@ -82,7 +82,7 @@ export function SectionHeader({
   return (
     <div
       className={cn(
-        "mb-12 md:mb-16",
+        "mb-8 md:mb-10",
         align === "center" && "mx-auto max-w-3xl text-center",
         align === "left" && "max-w-3xl",
         className
@@ -93,7 +93,7 @@ export function SectionHeader({
           {eyebrow}
         </p>
       )}
-      <h2 className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+      <h2 className="text-[28px] font-semibold leading-[34px] tracking-[-0.5px] text-text-primary md:text-[40px] md:leading-[46px] md:tracking-[-1px]">
         {title}
       </h2>
       {description && (

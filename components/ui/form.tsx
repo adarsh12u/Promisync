@@ -1,80 +1,54 @@
 import { cn } from "@/lib/utils";
-import { forwardRef, type InputHTMLAttributes, type TextareaHTMLAttributes, type SelectHTMLAttributes } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
-export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
-  function Input({ className, ...props }, ref) {
-    return (
-      <input
-        ref={ref}
-        className={cn(
-          "h-12 w-full rounded-[10px] border border-border bg-bg-secondary px-4 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-brand-primary/50 focus:outline-none focus:ring-2 focus:ring-brand-primary/20",
-          className
-        )}
-        {...props}
-      />
-    );
-  }
-);
+const controlClass =
+  "w-full rounded-md border border-border bg-bg-primary px-3.5 py-2.5 text-[15px] leading-6 text-text-primary placeholder:text-text-muted transition-colors focus:border-brand-primary focus:outline-none focus:ring-1 focus:ring-brand-primary aria-invalid:border-red-700 dark:aria-invalid:border-red-400";
 
-export const Textarea = forwardRef<
-  HTMLTextAreaElement,
-  TextareaHTMLAttributes<HTMLTextAreaElement>
->(function Textarea({ className, ...props }, ref) {
+export function Input({ className, ...props }: ComponentProps<"input">) {
+  return <input className={cn(controlClass, className)} {...props} />;
+}
+
+export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
   return (
-    <textarea
-      ref={ref}
-      className={cn(
-        "min-h-[120px] w-full resize-y rounded-[10px] border border-border bg-bg-secondary px-4 py-3 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-brand-primary/50 focus:outline-none focus:ring-2 focus:ring-brand-primary/20",
-        className
-      )}
+    <textarea className={cn(controlClass, "resize-y", className)} {...props} />
+  );
+}
+
+export function Select({ className, ...props }: ComponentProps<"select">) {
+  return (
+    <select
+      className={cn(controlClass, "select-chevron appearance-none pr-10", className)}
       {...props}
     />
   );
-});
-
-export const Select = forwardRef<
-  HTMLSelectElement,
-  SelectHTMLAttributes<HTMLSelectElement>
->(function Select({ className, children, ...props }, ref) {
-  return (
-    <select
-      ref={ref}
-      className={cn(
-        "h-12 w-full appearance-none rounded-[10px] border border-border bg-bg-secondary px-4 text-sm text-text-primary transition-colors focus:border-brand-primary/50 focus:outline-none focus:ring-2 focus:ring-brand-primary/20",
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </select>
-  );
-});
+}
 
 export function FormField({
   label,
   htmlFor,
   error,
   children,
-  required,
 }: {
   label: string;
   htmlFor: string;
   error?: string;
-  children: React.ReactNode;
-  required?: boolean;
+  children: ReactNode;
 }) {
   return (
-    <div className="space-y-2">
+    <div className="flex flex-col gap-1.5">
       <label
         htmlFor={htmlFor}
-        className="block text-sm font-medium text-text-primary"
+        className="text-xs font-semibold tracking-[0.25px] text-text-primary"
       >
         {label}
-        {required && <span className="ml-1 text-brand-primary">*</span>}
       </label>
       {children}
       {error && (
-        <p className="text-sm text-red-400" role="alert">
+        <p
+          id={`${htmlFor}-error`}
+          className="text-[13px] leading-5 text-red-700 dark:text-red-400"
+          role="alert"
+        >
           {error}
         </p>
       )}

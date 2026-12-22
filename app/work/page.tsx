@@ -19,24 +19,23 @@ export default function WorkPage() {
       <PageHeader
         title="Work that speaks for itself."
         description="A selection of projects showcasing our approach to product engineering and software development."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Work" }]}
       />
       <Section>
         <Container>
-          <div className="mb-8 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-400">
+          <div className="mb-8 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-brand-secondary">
             Sample projects shown below are placeholders. Replace with real case studies before launch.
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {caseStudies.map((project) => (
               <Link key={project.slug} href={`/work/${project.slug}`}>
                 <Card className="flex h-full flex-col">
-                  <div className="mb-4 flex aspect-[16/10] items-center justify-center rounded-xl bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10">
+                  <div className="mb-4 flex aspect-[16/10] items-center justify-center rounded-xl border border-border bg-bg-muted">
                     <span className="text-4xl font-bold text-brand-primary/20">
                       {project.title.charAt(0)}
                     </span>
                   </div>
                   {project.isPlaceholder && (
-                    <Badge className="mb-3 w-fit border-amber-500/20 bg-amber-500/10 text-amber-400">
+                    <Badge className="mb-3 w-fit border-amber-500/20 bg-amber-500/10 text-brand-secondary">
                       Sample Project
                     </Badge>
                   )}

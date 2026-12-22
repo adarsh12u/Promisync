@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendConsultationEmail } from "@/lib/send-consultation-email";
 import { contactFormSchema } from "@/lib/validation/contact";
 
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -53,18 +54,15 @@ export async function POST(request: Request) {
 
     const data = result.data;
 
-    if (process.env.NODE_ENV === "development") {
-      console.info("[Contact Form Submission]", {
-        name: data.name,
-        email: data.email,
-        company: data.company,
-        budget: data.budget,
-        timeline: data.timeline,
-      });
+    try {
+      await sendConsultationEmail(data);
+    } catch (error) {
+      console.error("[Contact form] Email not sent:", error);
+      return NextResponse.json(
+        { message: "We couldn't send your request." },
+        { status: 502 }
+      );
     }
-
-    // Integrate with email service (Resend, SendGrid, etc.) via environment variables
-    // Example: await sendEmail({ to: process.env.CONTACT_EMAIL, ...data });
 
     return NextResponse.json({ success: true });
   } catch {

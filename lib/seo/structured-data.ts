@@ -8,6 +8,13 @@ export function organizationSchema() {
     url: siteConfig.url,
     description: siteConfig.description,
     email: siteConfig.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.address.street,
+      addressLocality: siteConfig.address.city,
+      addressRegion: siteConfig.address.region,
+      addressCountry: "IN",
+    },
     sameAs: [siteConfig.linkedin],
   };
 }

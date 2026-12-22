@@ -1,37 +1,65 @@
 export const siteConfig = {
   name: "Promisync",
-  tagline: "Digital products. Built to move businesses forward.",
+  tagline: "Managed IT operations, zero-trust security, and domain-ready software engineering.",
   description:
-    "Promisync builds scalable digital products, web applications, mobile apps, and custom software for ambitious businesses.",
+    "Promisync pairs 24/7 managed cloud and security with software engineering for e-commerce, healthcare, learning platforms, AI, and SaaS.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://promisync.com",
-  email: process.env.CONTACT_EMAIL ?? "hello@promisync.com",
+  email: "hr@promisync.in",
   linkedin: "https://linkedin.com/company/promisync",
-  location: "Global",
+  address: {
+    street: "Shreenath Tower, Near C3 Hospital, Vijay Nagar",
+    city: "Indore",
+    region: "Madhya Pradesh",
+    country: "India",
+  },
   ogImage: "/images/og-default.jpg",
 } as const;
 
+const { street, city, region, country } = siteConfig.address;
+export const fullAddress = `${street}, ${city}, ${region}, ${country}`;
+
 export const navLinks = [
+  { label: "Services", href: "/services" },
+  { label: "Products", href: "/services#domains" },
+  { label: "Industries", href: "/#industries" },
+] as const;
+
+export const footerColumns = [
+  {
+    title: "Services",
+    links: [
+      { label: "Custom SaaS & Mobile", href: "/#catalog" },
+      { label: "Managed Cloud & SRE", href: "/#catalog" },
+      { label: "AI & RAG Integration", href: "/#catalog" },
+      { label: "Zero-Trust Security", href: "/#catalog" },
+    ],
+  },
+  {
+    title: "Domains",
+    links: [
+      { label: "E-Commerce & Retail", href: "/services#domains" },
+      { label: "Healthcare & LMS", href: "/services#domains" },
+      { label: "AI Extensions & RAG", href: "/services#domains" },
+      { label: "SaaS & Mobile Apps", href: "/services#domains" },
+    ],
+  },
+  {
+    title: "Trust",
+    links: [
+      { label: "99.99% SLA", href: "/#sla" },
+      { label: "SOC 2 & HIPAA", href: "/#catalog" },
+      { label: "Contact Engineering", href: "/contact" },
+    ],
+  },
+] as const;
+
+export const footerPages = [
+  { label: "About", href: "/about" },
+  { label: "Work", href: "/work" },
+  { label: "Insights", href: "/insights" },
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Insights", href: "/insights" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
 ] as const;
-
-export const footerLinks = {
-  company: [
-    { label: "About", href: "/about" },
-    { label: "Work", href: "/work" },
-    { label: "Careers", href: "/contact" },
-    { label: "Insights", href: "/insights" },
-  ],
-  services: [
-    { label: "Product Engineering", href: "/services/product-engineering" },
-    { label: "Web Development", href: "/services/web-development" },
-    { label: "Mobile Development", href: "/services/mobile-app-development" },
-    { label: "UI/UX Design", href: "/services/ui-ux-design" },
-    { label: "Cloud & Backend", href: "/services/backend-cloud" },
-    { label: "AI & Automation", href: "/services/ai-automation" },
-  ],
-} as const;

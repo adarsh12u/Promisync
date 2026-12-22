@@ -1,121 +1,69 @@
 import Link from "next/link";
-import { siteConfig, footerLinks, navLinks } from "@/lib/config/site";
+import {
+  fullAddress,
+  siteConfig,
+  footerColumns,
+  footerPages,
+} from "@/lib/config/site";
 import { Container } from "@/components/ui/section";
+import { Logo } from "@/components/shared/logo";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+
+const linkClass =
+  "text-[13px] leading-5 text-text-secondary transition-colors hover:text-brand-primary";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="section-dark relative overflow-hidden border-t border-white/8">
-      <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-30" aria-hidden="true" />
-      <Container className="relative py-16 md:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-primary to-brand-secondary">
-                <span className="text-sm font-bold text-white">P</span>
-              </span>
-              <span className="text-lg font-semibold text-white">
-                {siteConfig.name}
-              </span>
-            </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A8B0BE]">
-              {siteConfig.tagline}
-            </p>
-            <p className="mt-6 text-sm text-[#727B8A]">
-              Think. Build. Grow.
-            </p>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold text-white">Company</h3>
-            <ul className="mt-4 space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-[#A8B0BE] transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold text-white">Services</h3>
-            <ul className="mt-4 space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-[#A8B0BE] transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold text-white">Explore</h3>
-            <ul className="mt-4 space-y-3">
-              {navLinks
-                .filter((l) =>
-                  ["/solutions", "/industries", "/work", "/insights"].includes(
-                    l.href
-                  )
-                )
-                .map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-[#A8B0BE] transition-colors hover:text-white"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-            </ul>
-            <div className="mt-8 space-y-2">
-              <h3 className="text-sm font-semibold text-white">Contact</h3>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="block text-sm text-[#A8B0BE] transition-colors hover:text-white"
-              >
-                {siteConfig.email}
-              </a>
-              <a
-                href={siteConfig.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-sm text-[#A8B0BE] transition-colors hover:text-white"
-              >
-                LinkedIn
-              </a>
-            </div>
-          </div>
+    <footer className="border-t border-border bg-bg-primary py-12">
+      <Container className="grid gap-8 md:grid-cols-12">
+        <div className="flex flex-col items-start gap-2 md:col-span-5">
+          <Link href="/" className="flex rounded-sm">
+            <Logo size={30} />
+          </Link>
+          <p className="max-w-sm text-[13px] leading-5 text-text-secondary">
+            {siteConfig.tagline}
+          </p>
+          <address className="max-w-sm text-[13px] not-italic leading-5 text-text-secondary">
+            {fullAddress}
+          </address>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/8 pt-8 sm:flex-row">
-          <p className="text-sm text-[#727B8A]">
-            © {currentYear} {siteConfig.name}. All rights reserved.
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:col-span-7">
+          {footerColumns.map((column) => (
+            <div key={column.title} className="flex flex-col gap-2">
+              <h2 className="font-sans text-sm font-semibold tracking-[0.1px] text-text-primary">
+                {column.title}
+              </h2>
+              {column.links.map((link) => (
+                <Link key={link.label} href={link.href} className={linkClass}>
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Container>
+
+      <Container className="mt-8">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-border pt-6 lg:flex-row lg:items-center">
+          <p className="text-[13px] leading-5 text-text-secondary">
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <Link
-              href="/privacy"
-              className="text-sm text-[#727B8A] transition-colors hover:text-[#A8B0BE]"
+          <nav aria-label="More pages" className="flex flex-wrap gap-x-4 gap-y-2">
+            {footerPages.map((link) => (
+              <Link key={link.href} href={link.href} className={linkClass}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="-my-2 flex items-center gap-3">
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="font-mono text-[13px] font-bold leading-[18px] tracking-[0.25px] text-text-secondary transition-colors hover:text-brand-primary"
             >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="text-sm text-[#727B8A] transition-colors hover:text-[#A8B0BE]"
-            >
-              Terms of Service
-            </Link>
+              {siteConfig.email}
+            </a>
+            <ThemeToggle />
           </div>
         </div>
       </Container>
