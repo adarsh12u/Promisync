@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createMetadata } from "@/lib/seo/metadata";
-import { caseStudies } from "@/content/case-studies";
+import { caseStudies, publishedCaseStudies } from "@/content/case-studies";
 import { PageHeader } from "@/components/shared/page-header";
 import { Container, Section } from "@/components/ui/section";
 import { Card, Badge } from "@/components/ui/card";
@@ -11,6 +11,7 @@ export const metadata = createMetadata({
   description:
     "Explore our portfolio of digital products, web applications, and software engineering projects.",
   path: "/work",
+  noIndex: publishedCaseStudies.length === 0,
 });
 
 export default function WorkPage() {

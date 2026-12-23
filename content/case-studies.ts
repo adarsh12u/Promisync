@@ -49,6 +49,9 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+/** Sample projects stay out of search results until they are replaced. */
+export const publishedCaseStudies = caseStudies.filter((c) => !c.isPlaceholder);
+
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return caseStudies.find((c) => c.slug === slug);
 }

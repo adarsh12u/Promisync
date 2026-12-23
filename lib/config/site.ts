@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Promisync",
   tagline: "Managed IT operations, zero-trust security, and domain-ready software engineering.",
   description:
-    "Promisync pairs 24/7 managed cloud and security with software engineering for e-commerce, healthcare, learning platforms, AI, and SaaS.",
+    "Promisync is a software development company in Indore, India. We build websites, web and mobile apps, SaaS products and AI solutions for growing businesses.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://promisync.com",
   email: "hr@promisync.in",
   linkedin: "https://linkedin.com/company/promisync",

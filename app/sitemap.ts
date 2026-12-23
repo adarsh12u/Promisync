@@ -3,7 +3,7 @@ import { siteConfig } from "@/lib/config/site";
 import { getAllServiceSlugs } from "@/content/services";
 import { getAllSolutionSlugs } from "@/content/solutions";
 import { getAllIndustrySlugs } from "@/content/industries";
-import { getAllCaseStudySlugs } from "@/content/case-studies";
+import { publishedCaseStudies } from "@/content/case-studies";
 import { getAllInsightSlugs } from "@/content/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/solutions",
     "/industries",
-    "/work",
+    ...(publishedCaseStudies.length ? ["/work"] : []),
     "/about",
     "/insights",
     "/contact",
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const industryPages = getAllIndustrySlugs().map(
     (slug) => `/industries/${slug}`
   );
-  const workPages = getAllCaseStudySlugs().map((slug) => `/work/${slug}`);
+  const workPages = publishedCaseStudies.map(({ slug }) => `/work/${slug}`);
   const insightPages = getAllInsightSlugs().map(
     (slug) => `/insights/${slug}`
   );

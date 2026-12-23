@@ -29,7 +29,7 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = createMetadata({
-  title: "Promisync — IT Services & Software Products",
+  title: "Software Development Company in Indore — Promisync",
   description: siteConfig.description,
   path: "/",
 });

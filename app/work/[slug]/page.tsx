@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: Props) {
     title: `${project.title} — Promisync Work`,
     description: project.description,
     path: `/work/${slug}`,
+    noIndex: project.isPlaceholder,
   });
 }
 
