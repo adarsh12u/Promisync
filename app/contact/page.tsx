@@ -59,15 +59,12 @@ export default function ContactPage() {
               />
               <div className="flex flex-col">
                 <span className={channelLabel}>Architecture &amp; Scoping</span>
-                {[siteConfig.email, siteConfig.hrEmail].map((email) => (
-                  <a
-                    key={email}
-                    href={`mailto:${email}`}
-                    className={`${channelMono} text-brand-primary hover:underline`}
-                  >
-                    {email}
-                  </a>
-                ))}
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className={`${channelMono} text-brand-primary hover:underline`}
+                >
+                  {siteConfig.email}
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-3">

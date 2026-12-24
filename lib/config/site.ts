@@ -7,7 +7,6 @@ export const siteConfig = {
     "Promisync is a software development company in Indore, India. We build websites, web and mobile apps, SaaS products and AI solutions for growing businesses.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://promisync.com",
   email: "partners@promisync.in",
-  hrEmail: "hr@promisync.in",
   linkedin: "https://linkedin.com/company/promisync",
   address: {
     street: "Shreenath Tower, Near C3 Hospital, Vijay Nagar",
@@ -27,7 +26,7 @@ export const navLinks = [
   { label: "Industries", href: "/#industries" },
 ] as const;
 
-/** Every link opens its own page; links to a shared section look broken. */
+/** Each link opens its own page, except SEO, which is a section of the services page. */
 export const footerColumns = [
   {
     title: "Services",
@@ -37,6 +36,7 @@ export const footerColumns = [
       { label: "Mobile App Development", href: "/services/mobile-app-development" },
       { label: "Backend & Cloud", href: "/services/backend-cloud" },
       { label: "AI & Automation", href: "/services/ai-automation" },
+      { label: "SEO Services", href: "/services#seo" },
     ],
   },
   {

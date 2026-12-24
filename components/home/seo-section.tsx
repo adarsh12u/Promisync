@@ -85,7 +85,7 @@ function RankingPreview() {
           <span className="truncate text-sm">best service in my city</span>
         </div>
 
-        <div className="mt-4 grid grid-cols-[1.5rem_1fr] gap-x-3">
+        <div className="mt-4 grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3">
           <div className="flex flex-col gap-3">
             {[1, 2, 3].map((rank) => (
               <span
@@ -156,7 +156,7 @@ export function SeoSection() {
           </p>
         </Reveal>
 
-        <Reveal className="grid items-center gap-10 rounded-3xl bg-linear-135 from-[#00786f] via-[#005c55] to-[#00332f] p-6 text-white sm:p-8 md:p-12 lg:grid-cols-2 lg:gap-16">
+        <Reveal className="grid grid-cols-1 items-center gap-10 rounded-3xl bg-linear-135 from-[#00786f] via-[#005c55] to-[#00332f] p-6 text-white sm:p-8 md:p-12 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col items-start gap-5">
             <h3 className="text-balance text-2xl font-semibold leading-[30px] tracking-[-0.25px] md:text-[34px] md:leading-10 md:tracking-[-0.5px]">
               Your customers are searching right now. Be the one they find.

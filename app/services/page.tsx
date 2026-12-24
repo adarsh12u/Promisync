@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createMetadata } from "@/lib/seo/metadata";
 import { developmentServices } from "@/content/offerings";
+import { SeoSection } from "@/components/home/seo-section";
 import { DomainDirectory } from "@/components/services/domain-directory";
 import { StatusPill } from "@/components/shared/status-pill";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const metadata = createMetadata({
   title: "Services & Domain Expertise — Promisync",
   description:
-    "Website, web app, mobile, desktop, and custom software development, with domain expertise in e-commerce, healthcare, LMS, AI browser extensions, RAG systems, and SaaS.",
+    "Website, web app, mobile, desktop, and custom software development plus SEO services, with domain expertise in e-commerce, healthcare, LMS, AI browser extensions, RAG systems, and SaaS.",
   path: "/services",
 });
 
@@ -21,7 +22,7 @@ export default function ServicesPage() {
       <section className="border-b border-border py-6 md:py-12">
         <Container className="grid items-end gap-8 lg:grid-cols-12">
           <div className="animate-rise flex flex-col items-start gap-4 lg:col-span-8">
-            <StatusPill>6 Core Domains · 6 Development Services</StatusPill>
+            <StatusPill>6 Core Domains · 7 Services</StatusPill>
             <h1 className="text-balance text-[28px] font-bold leading-[34px] tracking-[-0.5px] text-text-primary md:text-[56px] md:leading-[62px] md:tracking-[-1.5px]">
               Services &amp; domain expertise built for production scale.
             </h1>
@@ -92,6 +93,8 @@ export default function ServicesPage() {
           </Stagger>
         </Container>
       </section>
+
+      <SeoSection />
 
       <section className="bg-bg-secondary py-8 md:py-12">
         <Container>

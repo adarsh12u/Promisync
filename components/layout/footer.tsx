@@ -57,17 +57,12 @@ export function Footer() {
             ))}
           </nav>
           <div className="-my-2 flex items-center gap-3">
-            <div className="flex flex-col gap-1">
-              {[siteConfig.email, siteConfig.hrEmail].map((email) => (
-                <a
-                  key={email}
-                  href={`mailto:${email}`}
-                  className="font-mono text-[13px] font-bold leading-[18px] tracking-[0.25px] text-text-secondary transition-colors hover:text-brand-primary"
-                >
-                  {email}
-                </a>
-              ))}
-            </div>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="font-mono text-[13px] font-bold leading-[18px] tracking-[0.25px] text-text-secondary transition-colors hover:text-brand-primary"
+            >
+              {siteConfig.email}
+            </a>
             <ThemeToggle />
           </div>
         </div>
