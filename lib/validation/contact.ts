@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isBookableSlot } from "@/lib/booking-slots";
 
 export const focusAreas = [
   "Managed Cloud & SRE",
@@ -17,7 +18,12 @@ export const teamSizes = [
 
 export const contactFormSchema = z.object({
   topic: z.enum(focusAreas, "Please choose a focus area"),
-  slot: z.string().min(1, "Please choose a time slot").max(60),
+  slot: z
+    .string()
+    .refine(
+      (slot) => isBookableSlot(slot, Date.now()),
+      "Please choose a date and time"
+    ),
   name: z
     .string()
     .min(2, "Name must be at least 2 characters")

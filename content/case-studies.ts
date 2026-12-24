@@ -49,13 +49,13 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-/** Sample projects stay out of search results until they are replaced. */
+/** The Work section stays hidden everywhere until a real project is added here. */
 export const publishedCaseStudies = caseStudies.filter((c) => !c.isPlaceholder);
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
-  return caseStudies.find((c) => c.slug === slug);
+  return publishedCaseStudies.find((c) => c.slug === slug);
 }
 
 export function getAllCaseStudySlugs(): string[] {
-  return caseStudies.map((c) => c.slug);
+  return publishedCaseStudies.map((c) => c.slug);
 }

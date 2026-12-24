@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { createMetadata } from "@/lib/seo/metadata";
-import { caseStudies, publishedCaseStudies } from "@/content/case-studies";
+import { publishedCaseStudies } from "@/content/case-studies";
 import { PageHeader } from "@/components/shared/page-header";
 import { Container, Section } from "@/components/ui/section";
 import { Card, Badge } from "@/components/ui/card";
@@ -11,10 +12,11 @@ export const metadata = createMetadata({
   description:
     "Explore our portfolio of digital products, web applications, and software engineering projects.",
   path: "/work",
-  noIndex: publishedCaseStudies.length === 0,
 });
 
 export default function WorkPage() {
+  if (!publishedCaseStudies.length) notFound();
+
   return (
     <>
       <PageHeader
@@ -23,11 +25,8 @@ export default function WorkPage() {
       />
       <Section>
         <Container>
-          <div className="mb-8 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-brand-secondary">
-            Sample projects shown below are placeholders. Replace with real case studies before launch.
-          </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {caseStudies.map((project) => (
+            {publishedCaseStudies.map((project) => (
               <Link key={project.slug} href={`/work/${project.slug}`}>
                 <Card className="flex h-full flex-col">
                   <div className="mb-4 flex aspect-[16/10] items-center justify-center rounded-xl border border-border bg-bg-muted">
@@ -35,11 +34,6 @@ export default function WorkPage() {
                       {project.title.charAt(0)}
                     </span>
                   </div>
-                  {project.isPlaceholder && (
-                    <Badge className="mb-3 w-fit border-amber-500/20 bg-amber-500/10 text-brand-secondary">
-                      Sample Project
-                    </Badge>
-                  )}
                   <Badge className="mb-3 w-fit">{project.industry}</Badge>
                   <h2 className="text-lg font-semibold text-text-primary">
                     {project.title}

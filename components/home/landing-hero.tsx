@@ -3,7 +3,6 @@ import { heroStatus, slaMetrics } from "@/content/offerings";
 import { StatusPill } from "@/components/shared/status-pill";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
-import { cn } from "@/lib/utils";
 
 export function LandingHero() {
   return (
@@ -34,19 +33,14 @@ export function LandingHero() {
 
           <dl
             id="sla"
-            className="animate-rise mt-2 grid w-full [animation-delay:320ms] grid-cols-3 gap-4 border-t border-border pt-6"
+            className="animate-rise mt-2 grid w-full [animation-delay:320ms] grid-cols-2 gap-4 border-t border-border pt-6"
           >
             {slaMetrics.map((metric) => (
               <div key={metric.label} className="flex flex-col-reverse justify-end gap-1">
                 <dt className="text-[13px] leading-5 text-text-secondary">
                   {metric.label}
                 </dt>
-                <dd
-                  className={cn(
-                    "whitespace-nowrap font-mono text-base font-bold leading-[26px] tracking-[-0.25px] tabular-nums sm:text-xl",
-                    metric.accent ? "text-brand-secondary" : "text-brand-primary"
-                  )}
-                >
+                <dd className="whitespace-nowrap font-mono text-base font-bold leading-[26px] tracking-[-0.25px] tabular-nums text-brand-primary sm:text-xl">
                   {metric.value}
                 </dd>
               </div>

@@ -12,11 +12,7 @@ export default function HomePage() {
       <FinalCTA
         title="Ready to harden your infrastructure?"
         description="Meet directly with a Promisync principal architect—no sales scripts. Leave with a concrete migration, security, or product rollout plan."
-        secondary={{
-          label: "View SLA Terms",
-          href: "/#sla",
-          icon: "description",
-        }}
+        secondary={null}
       />
     </>
   );

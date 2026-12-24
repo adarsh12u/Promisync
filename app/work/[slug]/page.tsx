@@ -27,7 +27,6 @@ export async function generateMetadata({ params }: Props) {
     title: `${project.title} — Promisync Work`,
     description: project.description,
     path: `/work/${slug}`,
-    noIndex: project.isPlaceholder,
   });
 }
 
@@ -52,11 +51,6 @@ export default async function WorkDetailPage({ params }: Props) {
       <Section>
         <Container>
           <div className="max-w-3xl">
-            {project.isPlaceholder && (
-              <div className="mb-8 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-brand-secondary">
-                {project.placeholderNote}
-              </div>
-            )}
             <div className="mb-8 flex aspect-[16/9] items-center justify-center rounded-2xl border border-border bg-bg-muted">
               <span className="text-6xl font-bold text-brand-primary/20">
                 {project.title.charAt(0)}

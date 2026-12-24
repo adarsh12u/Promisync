@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="border-t border-border bg-bg-primary py-12">
       <Container className="grid gap-8 md:grid-cols-12">
         <div className="flex flex-col items-start gap-2 md:col-span-5">
-          <Link href="/" className="flex rounded-sm">
+          <Link href="/#top" className="flex rounded-sm">
             <Logo size={30} />
           </Link>
           <p className="max-w-sm text-[13px] leading-5 text-text-secondary">
@@ -57,12 +57,17 @@ export function Footer() {
             ))}
           </nav>
           <div className="-my-2 flex items-center gap-3">
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="font-mono text-[13px] font-bold leading-[18px] tracking-[0.25px] text-text-secondary transition-colors hover:text-brand-primary"
-            >
-              {siteConfig.email}
-            </a>
+            <div className="flex flex-col gap-1">
+              {[siteConfig.email, siteConfig.hrEmail].map((email) => (
+                <a
+                  key={email}
+                  href={`mailto:${email}`}
+                  className="font-mono text-[13px] font-bold leading-[18px] tracking-[0.25px] text-text-secondary transition-colors hover:text-brand-primary"
+                >
+                  {email}
+                </a>
+              ))}
+            </div>
             <ThemeToggle />
           </div>
         </div>

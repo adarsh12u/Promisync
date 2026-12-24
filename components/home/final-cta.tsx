@@ -1,8 +1,4 @@
 import { Container } from "@/components/ui/section";
-import {
-  MaterialIcon,
-  type MaterialIconName,
-} from "@/components/shared/material-icon";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 
@@ -13,7 +9,7 @@ export function FinalCTA({
 }: {
   title?: string;
   description?: string;
-  secondary?: { label: string; href: string; icon?: MaterialIconName };
+  secondary?: { label: string; href: string } | null;
 }) {
   return (
     <section id="consultation" className="bg-bg-secondary py-16 md:py-24">
@@ -29,15 +25,11 @@ export function FinalCTA({
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-4">
             <Button href="/contact">Book a Consultation</Button>
-            <Button href={secondary.href} variant="tonal">
-              {secondary.icon && (
-                <MaterialIcon
-                  name={secondary.icon}
-                  className="h-4 w-4 stroke-current stroke-[24]"
-                />
-              )}
-              {secondary.label}
-            </Button>
+            {secondary && (
+              <Button href={secondary.href} variant="tonal">
+                {secondary.label}
+              </Button>
+            )}
           </div>
         </Reveal>
       </Container>

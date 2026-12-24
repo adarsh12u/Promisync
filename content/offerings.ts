@@ -16,9 +16,8 @@ export type Offering = {
 export const heroStatus = "All Systems Operational · 99.99% Uptime";
 
 export const slaMetrics = [
-  { value: "< 12 min", label: "P1 incident response", accent: false },
-  { value: "99.99%", label: "Contracted cloud SLA", accent: false },
-  { value: "14 days", label: "SOC 2 readiness sprint", accent: true },
+  { value: "< 12 min", label: "P1 incident response" },
+  { value: "99.99%", label: "Contracted cloud SLA" },
 ] as const;
 
 export const itServices: Offering[] = [

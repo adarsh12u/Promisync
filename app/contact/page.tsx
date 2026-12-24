@@ -1,6 +1,5 @@
 import { createMetadata } from "@/lib/seo/metadata";
 import { fullAddress, siteConfig } from "@/lib/config/site";
-import { getUpcomingSlots } from "@/lib/booking-slots";
 import { ContactForm } from "@/components/contact/contact-form";
 import { MaterialIcon } from "@/components/shared/material-icon";
 import { StatusPill } from "@/components/shared/status-pill";
@@ -13,8 +12,10 @@ export const metadata = createMetadata({
   path: "/contact",
 });
 
-// Rebuilt hourly so the offered time slots stay in the future.
+// Rebuilt hourly so the calendar starts from the right day.
 export const revalidate = 3600;
+
+const getRenderTime = () => Date.now();
 
 const agenda = [
   "Bottleneck & compliance review of your current cloud, e-commerce, healthcare, or AI stack.",
@@ -38,12 +39,12 @@ export default function ContactPage() {
               Book a consultation.
             </h1>
             <p className="max-w-prose text-pretty text-[15px] leading-6 text-text-secondary">
-              Select your target domain or IT service, pick a 30-minute time
-              slot, and share your project context. You will meet directly with a
+              Select your target domain or IT service, pick a date and
+              time, and share your project context. You will meet directly with a
               lead engineer.
             </p>
           </div>
-          <ContactForm slots={getUpcomingSlots()} />
+          <ContactForm renderedAt={getRenderTime()} />
         </div>
 
         <aside className="animate-rise flex [animation-delay:150ms] flex-col gap-6 lg:col-span-5">
@@ -58,12 +59,15 @@ export default function ContactPage() {
               />
               <div className="flex flex-col">
                 <span className={channelLabel}>Architecture &amp; Scoping</span>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className={`${channelMono} text-brand-primary hover:underline`}
-                >
-                  {siteConfig.email}
-                </a>
+                {[siteConfig.email, siteConfig.hrEmail].map((email) => (
+                  <a
+                    key={email}
+                    href={`mailto:${email}`}
+                    className={`${channelMono} text-brand-primary hover:underline`}
+                  >
+                    {email}
+                  </a>
+                ))}
               </div>
             </div>
             <div className="flex items-start gap-3">

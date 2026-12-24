@@ -8,6 +8,7 @@ import {
 } from "@/lib/validation/contact";
 import { siteConfig } from "@/lib/config/site";
 import { trackFormSubmission } from "@/lib/analytics";
+import { SlotPicker } from "@/components/contact/slot-picker";
 import { MaterialIcon } from "@/components/shared/material-icon";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea, Select, FormField } from "@/components/ui/form";
@@ -21,12 +22,14 @@ const focusRing =
   "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-primary";
 
 export function ContactForm({
-  slots,
+  renderedAt,
 }: {
-  slots: { date: string; time: string }[];
+  renderedAt: number;
 }) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<FormErrors>({});
+  // Counts sent requests; changing the picker's key clears it with the form
+  const [bookings, setBookings] = useState(0);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -51,6 +54,7 @@ export function ContactForm({
       trackFormSubmission("contact");
       setStatus("success");
       form.reset();
+      setBookings((count) => count + 1);
     } catch {
       setStatus("error");
     }
@@ -91,31 +95,12 @@ export function ContactForm({
         </div>
       </fieldset>
 
-      <fieldset className="flex flex-col gap-2">
-        <legend className={legendClass}>2. Preferred 30-min slot (UTC)</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
-          {slots.map((slot, index) => (
-            <label
-              key={slot.date}
-              className={`group relative flex cursor-pointer flex-col gap-0.5 rounded-md border border-border bg-bg-secondary p-3 transition-colors hover:border-brand-primary has-checked:border-brand-primary has-checked:bg-surface-variant ${focusRing}`}
-            >
-              <input
-                type="radio"
-                name="slot"
-                value={`${slot.date}, ${slot.time}`}
-                defaultChecked={index === 0}
-                className="sr-only"
-              />
-              <span className="text-xs font-semibold tracking-[0.25px] text-text-primary">
-                {slot.date}
-              </span>
-              <span className="font-mono text-[13px] font-bold leading-[18px] tracking-[0.25px] tabular-nums text-text-secondary group-has-checked:text-brand-primary">
-                {slot.time}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <SlotPicker
+        key={bookings}
+        renderedAt={renderedAt}
+        error={errors.slot}
+        onPick={() => setErrors((old) => ({ ...old, slot: undefined }))}
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Full name" htmlFor="name" error={errors.name}>

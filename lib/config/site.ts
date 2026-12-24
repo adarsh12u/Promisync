@@ -1,10 +1,13 @@
+import { publishedCaseStudies } from "@/content/case-studies";
+
 export const siteConfig = {
   name: "Promisync",
   tagline: "Managed IT operations, zero-trust security, and domain-ready software engineering.",
   description:
     "Promisync is a software development company in Indore, India. We build websites, web and mobile apps, SaaS products and AI solutions for growing businesses.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://promisync.com",
-  email: "hr@promisync.in",
+  email: "partners@promisync.in",
+  hrEmail: "hr@promisync.in",
   linkedin: "https://linkedin.com/company/promisync",
   address: {
     street: "Shreenath Tower, Near C3 Hospital, Vijay Nagar",
@@ -12,7 +15,7 @@ export const siteConfig = {
     region: "Madhya Pradesh",
     country: "India",
   },
-  ogImage: "/images/og-default.jpg",
+  ogImage: "/images/og-logo.png",
 } as const;
 
 const { street, city, region, country } = siteConfig.address;
@@ -24,42 +27,43 @@ export const navLinks = [
   { label: "Industries", href: "/#industries" },
 ] as const;
 
+/** Every link opens its own page; links to a shared section look broken. */
 export const footerColumns = [
   {
     title: "Services",
     links: [
-      { label: "Custom SaaS & Mobile", href: "/#catalog" },
-      { label: "Managed Cloud & SRE", href: "/#catalog" },
-      { label: "AI & RAG Integration", href: "/#catalog" },
-      { label: "Zero-Trust Security", href: "/#catalog" },
+      { label: "Product Engineering", href: "/services/product-engineering" },
+      { label: "Web Development", href: "/services/web-development" },
+      { label: "Mobile App Development", href: "/services/mobile-app-development" },
+      { label: "Backend & Cloud", href: "/services/backend-cloud" },
+      { label: "AI & Automation", href: "/services/ai-automation" },
     ],
   },
   {
-    title: "Domains",
+    title: "Industries",
     links: [
-      { label: "E-Commerce & Retail", href: "/services#domains" },
-      { label: "Healthcare & LMS", href: "/services#domains" },
-      { label: "AI Extensions & RAG", href: "/services#domains" },
-      { label: "SaaS & Mobile Apps", href: "/services#domains" },
+      { label: "E-Commerce & Retail", href: "/industries/ecommerce" },
+      { label: "Healthcare & Clinics", href: "/industries/healthcare" },
+      { label: "Education & Training", href: "/industries/education" },
+      { label: "SaaS & Startups", href: "/industries/saas" },
+      { label: "Professional Services", href: "/industries/professional-services" },
     ],
   },
   {
     title: "Trust",
     links: [
-      { label: "99.99% SLA", href: "/#sla" },
-      { label: "SOC 2 & HIPAA", href: "/#catalog" },
-      { label: "Contact Engineering", href: "/contact" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
 ] as const;
 
 export const footerPages = [
   { label: "About", href: "/about" },
-  { label: "Work", href: "/work" },
+  ...(publishedCaseStudies.length ? [{ label: "Work", href: "/work" }] : []),
   { label: "Insights", href: "/insights" },
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
 ] as const;
