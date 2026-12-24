@@ -13,7 +13,7 @@ export function LandingHero() {
             <StatusPill>{heroStatus}</StatusPill>
           </div>
 
-          <h1 className="animate-rise [animation-delay:80ms] text-balance text-[32px] font-bold leading-[38px] tracking-[-0.75px] text-text-primary md:text-[56px] md:leading-[62px] md:tracking-[-1.5px]">
+          <h1 className="text-balance text-[32px] font-bold leading-[38px] tracking-[-0.75px] text-text-primary md:text-[56px] md:leading-[62px] md:tracking-[-1.5px]">
             Engineering-led IT services and software built for scale-ups.
           </h1>
 
@@ -48,7 +48,7 @@ export function LandingHero() {
           </dl>
         </div>
 
-        <figure className="group animate-rise overflow-hidden [animation-delay:200ms] rounded-xl border border-border bg-bg-card shadow-xs lg:col-span-5">
+        <figure className="group overflow-hidden rounded-xl border border-border bg-bg-card shadow-xs lg:col-span-5">
           <div className="overflow-hidden">
           <Image
             src="/images/hero-infrastructure.jpg"
@@ -56,6 +56,7 @@ export function LandingHero() {
             width={1376}
             height={768}
             preload
+            fetchPriority="high"
             sizes="(min-width: 1240px) 480px, (min-width: 1024px) 40vw, 100vw"
             className="aspect-[16/10] w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105 lg:aspect-[4/3]"
           />

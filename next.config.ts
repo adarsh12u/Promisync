@@ -13,6 +13,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    // Resizing is slow on the small server, so keep results for 31 days.
+    // To change a photo, give the new file a new name.
+    minimumCacheTTL: 2678400,
+  },
   async headers() {
     return [
       {

@@ -25,7 +25,7 @@ const spaceMono = Space_Mono({
   subsets: ["latin"],
   variable: "--font-space-mono",
   display: "swap",
-  weight: ["400", "700"],
+  weight: "700",
 });
 
 export const metadata: Metadata = createMetadata({

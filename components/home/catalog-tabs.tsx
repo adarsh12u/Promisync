@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { itServices, productDomains } from "@/content/offerings";
 import { MaterialIcon } from "@/components/shared/material-icon";
@@ -27,7 +26,6 @@ const tabs = [
 
 export function CatalogTabs() {
   const [active, setActive] = useState(0);
-  const reducedMotion = useReducedMotion();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   function onKeyDown(event: KeyboardEvent, index: number) {
@@ -48,8 +46,15 @@ export function CatalogTabs() {
       <div
         role="tablist"
         aria-label="Promisync offerings"
-        className="inline-flex gap-1 self-start rounded-md border border-border bg-bg-muted p-1"
+        className="relative isolate inline-grid grid-cols-2 self-start rounded-md border border-border bg-bg-muted p-1"
       >
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-y-1 left-1 -z-10 w-[calc(50%-4px)] rounded-sm bg-brand-primary transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            active === 1 && "translate-x-full"
+          )}
+        />
         {tabs.map((tab, index) => {
           const selected = index === active;
           return (
@@ -67,22 +72,12 @@ export function CatalogTabs() {
               onClick={() => setActive(index)}
               onKeyDown={(event) => onKeyDown(event, index)}
               className={cn(
-                "relative isolate inline-flex cursor-pointer items-center gap-2 rounded-sm px-3 py-2.5 text-sm font-semibold tracking-[0.1px] transition-colors sm:px-5",
+                "inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm px-3 py-2.5 text-sm font-semibold tracking-[0.1px] transition-colors sm:px-5",
                 selected
                   ? "text-on-brand"
                   : "text-text-secondary hover:text-text-primary"
               )}
             >
-              {selected && (
-                <motion.span
-                  layoutId="catalog-tab"
-                  className="absolute inset-0 -z-10 rounded-sm bg-brand-primary"
-                  transition={{
-                    duration: reducedMotion ? 0 : 0.3,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                />
-              )}
               <MaterialIcon
                 name={tab.icon}
                 className="h-4 w-4 stroke-current stroke-[24]"

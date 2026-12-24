@@ -1,20 +1,6 @@
 import { z } from "zod";
 import { isBookableSlot } from "@/lib/booking-slots";
-
-export const focusAreas = [
-  "Managed Cloud & SRE",
-  "E-Commerce & Retail",
-  "Healthcare / LMS",
-  "RAG & AI Extensions",
-  "SaaS & Mobile Apps",
-] as const;
-
-export const teamSizes = [
-  "1–15 engineers",
-  "16–50 engineers",
-  "51–200 engineers",
-  "200+ engineers",
-] as const;
+import { focusAreas, teamSizes } from "@/lib/validation/contact-options";
 
 export const contactFormSchema = z.object({
   topic: z.enum(focusAreas, "Please choose a focus area"),

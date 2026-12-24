@@ -1,30 +1,45 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+
+/** Marks an element as shown the first time it scrolls into view; globals.css animates it. */
+function showOnScroll(node: HTMLDivElement | null) {
+  if (!node) return;
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      // Also show content the visitor has already jumped past
+      if (!entry.isIntersecting && entry.boundingClientRect.bottom >= 0) return;
+      if (!entry.boundingClientRect.width) return;
+      node.dataset.shown = "";
+      observer.disconnect();
+    },
+    { rootMargin: "0px 0px -60px 0px" }
+  );
+  observer.observe(node);
+  return () => observer.disconnect();
+}
 
 export function Reveal({
   children,
   className,
-  delay = 0,
+  delay,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
 }) {
   return (
-    <motion.div
+    <div
+      ref={showOnScroll}
       className={cn("reveal-item", className)}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      style={delay ? { transitionDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
+/** Reveals its StaggerItem children one after another. */
 export function Stagger({
   children,
   className,
@@ -33,18 +48,9 @@ export function Stagger({
   className?: string;
 }) {
   return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-40px" }}
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: 0.08 } },
-      }}
-    >
+    <div ref={showOnScroll} className={cn("stagger", className)}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -55,19 +61,5 @@ export function StaggerItem({
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <motion.div
-      className={cn("reveal-item", className)}
-      variants={{
-        hidden: { opacity: 0, y: 20 },
-        show: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-        },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={cn("reveal-item", className)}>{children}</div>;
 }

@@ -273,8 +273,68 @@ body {
   }
 }
 
+/* Scroll reveals: components/ui/reveal.tsx sets data-shown. */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item[data-shown],
+.stagger[data-shown] > .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+.stagger > .reveal-item:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.stagger > .reveal-item:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.stagger > .reveal-item:nth-child(4) {
+  transition-delay: 240ms;
+}
+
+.stagger > .reveal-item:nth-child(5) {
+  transition-delay: 320ms;
+}
+
+.stagger > .reveal-item:nth-child(6) {
+  transition-delay: 400ms;
+}
+
+.stagger > .reveal-item:nth-child(7) {
+  transition-delay: 480ms;
+}
+
+.stagger > .reveal-item:nth-child(n + 8) {
+  transition-delay: 560ms;
+}
+
+/* SEO section: "Your Business" climbs from third to first place once in view.
+   Rows are 5.25rem tall with 0.75rem gaps. */
+.seo-rank-you,
+.seo-rank-other {
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1) 0.7s;
+}
+
+.reveal-item:not([data-shown]) .seo-rank-you {
+  transform: translateY(12rem);
+}
+
+.reveal-item:not([data-shown]) .seo-rank-other {
+  transform: translateY(-6rem);
+}
+
 /* Scroll reveals stay fully visible when the visitor prefers less motion. */
 @media (prefers-reduced-motion: reduce) {
+  .reveal-item .seo-rank-you,
+  .reveal-item .seo-rank-other,
   .reveal-item {
     opacity: 1 !important;
     transform: none !important;

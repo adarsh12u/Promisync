@@ -1,11 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import {
-  focusAreas,
-  teamSizes,
-  type ContactFormData,
-} from "@/lib/validation/contact";
+import type { ContactFormData } from "@/lib/validation/contact";
+import { focusAreas, teamSizes } from "@/lib/validation/contact-options";
 import { siteConfig } from "@/lib/config/site";
 import { trackFormSubmission } from "@/lib/analytics";
 import { SlotPicker } from "@/components/contact/slot-picker";
