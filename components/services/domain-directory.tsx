@@ -6,10 +6,11 @@ import {
   domainFilters,
   type DomainFilter,
 } from "@/content/offerings";
+import { FilterToggle } from "@/components/services/filter-toggle";
 import { OfferingCard } from "@/components/shared/offering-card";
+import { Button } from "@/components/ui/button";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { Container } from "@/components/ui/section";
-import { cn } from "@/lib/utils";
 
 export function DomainDirectory() {
   const [filter, setFilter] = useState<DomainFilter>("all");
@@ -23,7 +24,7 @@ export function DomainDirectory() {
       className="border-b border-border bg-bg-secondary py-8 md:py-12"
     >
       <Container className="flex flex-col gap-6">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal className="flex max-w-prose flex-col gap-2">
             <h2 className="text-balance text-2xl font-semibold leading-[30px] tracking-[-0.25px] text-text-primary md:text-[34px] md:leading-10 md:tracking-[-0.5px]">
               Product domains we engineer &amp; operate.
@@ -34,28 +35,12 @@ export function DomainDirectory() {
             </p>
           </Reveal>
 
-          <div
-            role="group"
-            aria-label="Filter product domains"
-            className="inline-flex flex-wrap gap-1 self-start rounded-md border border-border bg-bg-muted p-1"
-          >
-            {domainFilters.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={filter === option.id}
-                onClick={() => setFilter(option.id)}
-                className={cn(
-                  "cursor-pointer rounded-sm px-4 py-2 text-sm font-semibold tracking-[0.1px] transition-colors",
-                  filter === option.id
-                    ? "bg-brand-primary text-on-brand"
-                    : "text-text-secondary hover:text-text-primary"
-                )}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
+          <FilterToggle
+            label="Filter product domains"
+            options={domainFilters}
+            value={filter}
+            onChange={setFilter}
+          />
         </div>
 
         {/* Keyed so the cards animate in again whenever the filter changes. */}
@@ -65,10 +50,14 @@ export function DomainDirectory() {
         >
           {visible.map((domain) => (
             <StaggerItem key={domain.title}>
-              <OfferingCard item={domain} action="link" />
+              <OfferingCard item={domain} />
             </StaggerItem>
           ))}
         </Stagger>
+
+        <Button href="/contact" className="self-center">
+          Plan Your Product
+        </Button>
       </Container>
     </section>
   );

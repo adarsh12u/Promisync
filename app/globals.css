@@ -90,8 +90,8 @@
 
 html {
   scroll-behavior: smooth;
-  /* Clears the 64px sticky header when jumping to an anchor. */
-  scroll-padding-top: 5rem;
+  /* Matches the 64px sticky header so anchored sections sit flush below it. */
+  scroll-padding-top: 4rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

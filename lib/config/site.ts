@@ -5,7 +5,7 @@ export const siteConfig = {
   tagline: "Managed IT operations, zero-trust security, and domain-ready software engineering.",
   description:
     "Promisync is a software development company in Indore, India. We build websites, web and mobile apps, SaaS products and AI solutions for growing businesses.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://promisync.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://promisync.in",
   email: "partners@promisync.in",
   linkedin: "https://linkedin.com/company/promisync",
   address: {
@@ -23,7 +23,7 @@ export const fullAddress = `${street}, ${city}, ${region}, ${country}`;
 export const navLinks = [
   { label: "Services", href: "/services" },
   { label: "Products", href: "/services#domains" },
-  { label: "Industries", href: "/#industries" },
+  { label: "Industries", href: "/industries" },
 ] as const;
 
 /** Each link opens its own page, except SEO, which is a section of the services page. */

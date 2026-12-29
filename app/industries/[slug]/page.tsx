@@ -7,8 +7,7 @@ import {
   getIndustryBySlug,
   getAllIndustrySlugs,
 } from "@/content/industries";
-import { PageHeader } from "@/components/shared/page-header";
-import { DetailContent } from "@/components/shared/detail-content";
+import { IndustryDetail } from "@/components/industries/industry-detail";
 import { FinalCTA } from "@/components/home/final-cta";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -43,16 +42,7 @@ export default async function IndustryDetailPage({ params }: Props) {
           { name: industry.title, url: `${siteConfig.url}/industries/${slug}` },
         ])}
       />
-      <PageHeader
-        title={industry.title}
-        description={industry.shortDescription}
-      />
-      <DetailContent
-        icon={industry.icon}
-        description={industry.description}
-        listTitle="What we can build"
-        items={industry.capabilities}
-      />
+      <IndustryDetail industry={industry} />
       <FinalCTA />
     </>
   );

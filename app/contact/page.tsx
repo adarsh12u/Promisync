@@ -67,7 +67,7 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-            <div className="flex items-start gap-3">
+            <div className="flex items-center gap-3">
               <MaterialIcon
                 name="support_agent"
                 className="h-6 w-6 shrink-0 text-brand-secondary"
@@ -75,9 +75,6 @@ export default function ContactPage() {
               <div className="flex flex-col">
                 <span className={channelLabel}>
                   24/7 NOC &amp; Incident Desk
-                </span>
-                <span className={`${channelMono} text-text-secondary`}>
-                  &lt; 12 min P1 SLA · US / EU / AP
                 </span>
               </div>
             </div>

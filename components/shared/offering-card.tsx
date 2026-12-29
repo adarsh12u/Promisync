@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Offering } from "@/content/offerings";
 import { MaterialIcon } from "@/components/shared/material-icon";
 import { Button } from "@/components/ui/button";
@@ -9,7 +8,8 @@ export function OfferingCard({
   action,
 }: {
   item: Offering;
-  action: "primary" | "tonal" | "link";
+  /** Button style. Leave out for a card without a button. */
+  action?: "primary" | "tonal";
 }) {
   const accent =
     item.accent === "secondary" ? "text-brand-secondary" : "text-brand-primary";
@@ -21,14 +21,19 @@ export function OfferingCard({
             <h3 className="text-xl font-semibold leading-7 tracking-[-0.15px] text-text-primary">
               {item.title}
             </h3>
-            <p
-              className={cn(
-                "font-mono text-[13px] font-bold leading-[18px] tracking-[0.25px] tabular-nums",
-                accent
-              )}
-            >
-              {item.metric}
-            </p>
+            {item.metric ? (
+              <p
+                className={cn(
+                  "font-mono text-[13px] font-bold leading-[18px] tracking-[0.25px] tabular-nums",
+                  accent
+                )}
+              >
+                {item.metric}
+              </p>
+            ) : (
+              // Keeps descriptions aligned with neighbouring cards in a row.
+              <div aria-hidden="true" className="hidden h-[18px] md:block" />
+            )}
           </div>
           <MaterialIcon
             name={item.icon}
@@ -46,15 +51,7 @@ export function OfferingCard({
         <span className="text-xs font-semibold tracking-[0.25px] text-text-secondary">
           {item.meta}
         </span>
-        {action === "link" ? (
-          <Link
-            href="/contact"
-            aria-label={`${item.cta}: ${item.title}`}
-            className="text-sm font-semibold tracking-[0.1px] text-brand-primary hover:underline"
-          >
-            {item.cta}
-          </Link>
-        ) : (
+        {action && item.cta && (
           <Button href="/contact" size="sm" variant={action}>
             {item.cta}
           </Button>

@@ -5,39 +5,32 @@ import type { MaterialIconName } from "@/components/shared/material-icon";
 
 export type Offering = {
   title: string;
-  metric: string;
+  metric?: string;
   description: string;
   meta: string;
-  cta: string;
+  cta?: string;
   icon: MaterialIconName;
   accent: "primary" | "secondary";
 };
-
-export const heroStatus = "All Systems Operational · 99.99% Uptime";
-
-export const slaMetrics = [
-  { value: "< 12 min", label: "P1 incident response" },
-  { value: "99.99%", label: "Contracted cloud SLA" },
-] as const;
 
 export const itServices: Offering[] = [
   {
     title: "Custom Product & SaaS Engineering",
     metric: "End-to-End Delivery",
     description:
-      "Full-cycle architecture, API design, and frontend/backend engineering for multi-tenant SaaS platforms, web portals, and mobile applications.",
+      "Full-cycle design, API development, and frontend/backend engineering for SaaS platforms, web portals, and mobile apps.",
     meta: "Web · Mobile · APIs",
-    cta: "Scope Product Build",
+    cta: "Plan Your Project",
     icon: "code_blocks",
     accent: "primary",
   },
   {
     title: "Managed Cloud & SRE",
-    metric: "99.99% Uptime SLA",
+    metric: "Day & Night Monitoring",
     description:
       "We set up, run, and monitor your cloud servers day and night, with backups ready so your website and apps stay fast and online.",
     meta: "AWS · GCP · Azure",
-    cta: "Scope Cloud Ops",
+    cta: "Get Cloud Support",
     icon: "cloud_done",
     accent: "primary",
   },
@@ -45,19 +38,19 @@ export const itServices: Offering[] = [
     title: "AI & RAG Systems Integration",
     metric: "Grounded & Auditable",
     description:
-      "Custom retrieval-augmented generation pipelines, vector search, AI browser extensions, and private LLM workflows integrated into your data stack.",
+      "Custom RAG pipelines, smart document search, AI browser extensions, and private LLM workflows connected to your business data.",
     meta: "RAG · Agents · Extensions",
-    cta: "Plan AI Integration",
+    cta: "Explore AI Options",
     icon: "neurology",
     accent: "primary",
   },
   {
     title: "Zero-Trust Security & SOC",
-    metric: "< 12 min Threat Triage",
+    metric: "Protection & Audit Prep",
     description:
       "We watch your systems for threats, fix weak spots before attackers find them, and prepare your business for security audits.",
     meta: "SOC 2 · HIPAA · PCI",
-    cta: "Request Security Audit",
+    cta: "Request a Security Check",
     icon: "shield_lock",
     accent: "primary",
   },
@@ -68,9 +61,9 @@ export const productDomains: Offering[] = [
     title: "E-Commerce & Retail",
     metric: "High-Volume Checkout",
     description:
-      "Custom storefronts, multi-vendor marketplaces, real-time inventory sync, and resilient payment gateway integrations built for peak traffic.",
+      "Custom storefronts, multi-vendor marketplaces, live inventory sync, and reliable payment gateway integrations built for peak traffic.",
     meta: "B2C · B2B · Marketplaces",
-    cta: "Discuss E-Commerce",
+    cta: "Plan Your Online Store",
     icon: "shopping_cart",
     accent: "secondary",
   },
@@ -78,9 +71,9 @@ export const productDomains: Offering[] = [
     title: "Healthcare & Telemedicine",
     metric: "HIPAA-Ready Architecture",
     description:
-      "Patient portals, telehealth scheduling, HL7/FHIR EHR integrations, and encrypted clinical dashboards designed for strict compliance.",
+      "Patient portals, telehealth scheduling, health record (EHR) integrations, and encrypted clinical dashboards designed for strict compliance.",
     meta: "EHR · Telehealth · Portals",
-    cta: "Discuss Healthcare",
+    cta: "Plan Your Health App",
     icon: "medical_services",
     accent: "secondary",
   },
@@ -88,9 +81,9 @@ export const productDomains: Offering[] = [
     title: "Learning Management Systems (LMS)",
     metric: "Cohort & Self-Paced",
     description:
-      "Interactive course delivery, live virtual classrooms, assessment engines, and certification tracking for EdTech and enterprise training.",
+      "Interactive courses, live virtual classrooms, online tests, and certification tracking for EdTech and enterprise training.",
     meta: "EdTech · Enterprise Training",
-    cta: "Discuss LMS",
+    cta: "Plan Your Learning Platform",
     icon: "school",
     accent: "secondary",
   },
@@ -98,9 +91,9 @@ export const productDomains: Offering[] = [
     title: "AI Browser Extensions",
     metric: "Chrome & Edge Native",
     description:
-      "Context-aware browser copilots, DOM automation sidebars, and secure enterprise extensions connecting web workflows to LLM backends.",
+      "AI copilots and sidebars that automate everyday browser tasks and securely connect your web tools to AI models.",
     meta: "Manifest V3 · Copilots",
-    cta: "Discuss Extensions",
+    cta: "Plan Your Extension",
     icon: "extension",
     accent: "secondary",
   },
@@ -108,9 +101,9 @@ export const productDomains: Offering[] = [
     title: "RAG Systems & Knowledge AI",
     metric: "Citation-Grounded Search",
     description:
-      "Private retrieval-augmented generation pipelines with document ingestion, hybrid vector search, role-based access control, and source citations.",
+      "Private AI search across your own documents, with vector search, role-based access control, and a source for every answer.",
     meta: "Vector DB · Private LLMs",
-    cta: "Discuss RAG Systems",
+    cta: "Plan Your AI Search",
     icon: "psychology",
     accent: "secondary",
   },
@@ -118,9 +111,9 @@ export const productDomains: Offering[] = [
     title: "SaaS Products & Mobile Apps",
     metric: "iOS · Android · Web",
     description:
-      "Multi-tenant B2B SaaS applications, subscription billing, and cross-platform mobile apps engineered for low-latency global scale.",
+      "Multi-tenant SaaS applications, subscription billing, and cross-platform mobile apps built to stay fast as you grow.",
     meta: "Multi-Tenant · Native Mobile",
-    cta: "Discuss SaaS & Mobile",
+    cta: "Plan Your App",
     icon: "smartphone",
     accent: "secondary",
   },
@@ -187,11 +180,9 @@ export const domainDirectory: (Offering & {
   {
     category: "commerce",
     title: "E-Commerce & Retail",
-    metric: "99.99% Peak Checkout",
     description:
       "Multi-vendor marketplaces, headless storefronts, real-time inventory sync, and resilient payment gateway orchestration.",
     meta: "Stripe · Headless · ERP",
-    cta: "Scope Build",
     icon: "shopping_cart",
     accent: "secondary",
   },
@@ -202,7 +193,6 @@ export const domainDirectory: (Offering & {
     description:
       "Patient portals, encrypted video triage, EHR data pipelines, and BAA-ready cloud enclaves with full audit logging.",
     meta: "EHR · Telehealth · BAA",
-    cta: "Scope Build",
     icon: "medical_services",
     accent: "primary",
   },
@@ -213,7 +203,6 @@ export const domainDirectory: (Offering & {
     description:
       "Cohort classrooms, interactive course builders, proctored assessments, and automated certification tracking at scale.",
     meta: "EdTech · Enterprise",
-    cta: "Scope Build",
     icon: "school",
     accent: "primary",
   },
@@ -224,7 +213,6 @@ export const domainDirectory: (Offering & {
     description:
       "Context-aware Chrome and Edge sidebars, DOM workflow automation, and secure enterprise browser agents synced to your APIs.",
     meta: "Chrome · Edge · LLM",
-    cta: "Scope Build",
     icon: "extension",
     accent: "secondary",
   },
@@ -235,7 +223,6 @@ export const domainDirectory: (Offering & {
     description:
       "Private document ingestion, hybrid vector search, role-based retrieval permissions, and auditable source citations.",
     meta: "Vector DB · Private LLM",
-    cta: "Scope Build",
     icon: "psychology",
     accent: "secondary",
   },
@@ -246,21 +233,31 @@ export const domainDirectory: (Offering & {
     description:
       "Multi-tenant B2B SaaS platforms, metered billing, offline-capable mobile apps, and real-time collaborative workspaces.",
     meta: "React Native · Flutter",
-    cta: "Scope Build",
     icon: "smartphone",
     accent: "primary",
   },
 ];
 
+export const serviceFilters = [
+  { id: "all", label: "All Services" },
+  { id: "web", label: "Web" },
+  { id: "apps", label: "Mobile & Desktop" },
+  { id: "custom", label: "Custom & AI" },
+] as const;
+
+export type ServiceFilter = (typeof serviceFilters)[number]["id"];
+
 export const developmentServices: {
+  category: Exclude<ServiceFilter, "all">;
   title: string;
-  tag: string;
+  tag?: string;
   description: string;
   accent: "primary" | "secondary";
   /** Matching detail page, where one exists. */
   href?: string;
 }[] = [
   {
+    category: "web",
     title: "Website Development",
     tag: "Web & CMS",
     description:
@@ -269,6 +266,7 @@ export const developmentServices: {
     href: "/services/web-development",
   },
   {
+    category: "web",
     title: "Web App Development",
     tag: "Full-Stack",
     description:
@@ -276,6 +274,7 @@ export const developmentServices: {
     accent: "primary",
   },
   {
+    category: "apps",
     title: "Mobile App Development",
     tag: "iOS & Android",
     description:
@@ -284,6 +283,7 @@ export const developmentServices: {
     href: "/services/mobile-app-development",
   },
   {
+    category: "apps",
     title: "Desktop App Development",
     tag: "Win · Mac · Linux",
     description:
@@ -291,6 +291,7 @@ export const developmentServices: {
     accent: "primary",
   },
   {
+    category: "custom",
     title: "Custom Software Engineering",
     tag: "Bespoke",
     description:
@@ -299,8 +300,8 @@ export const developmentServices: {
     href: "/services/product-engineering",
   },
   {
+    category: "custom",
     title: "AI, Cloud & Support",
-    tag: "99.99% SLA",
     description:
       "LLM & RAG feature integration, automated CI/CD cloud deployments, security hardening, and ongoing product maintenance.",
     accent: "primary",

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { targetIndustries } from "@/content/offerings";
 import { MaterialIcon } from "@/components/shared/material-icon";
+import { Button } from "@/components/ui/button";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { Container } from "@/components/ui/section";
 
@@ -15,7 +16,7 @@ export function IndustryStacks() {
           </h2>
           <p className="text-pretty text-[15px] leading-6 text-text-secondary">
             We design, build, and run software for businesses in these
-            industries, using the same services and product domains listed above.
+            industries, using the same services and technology listed above.
           </p>
         </Reveal>
 
@@ -67,6 +68,10 @@ export function IndustryStacks() {
             </StaggerItem>
           ))}
         </Stagger>
+
+        <Button href="/industries" variant="secondary" className="self-center">
+          View All Industries
+        </Button>
       </Container>
     </section>
   );

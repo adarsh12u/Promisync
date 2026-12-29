@@ -12,8 +12,8 @@ export default function HomePage() {
       <IndustryStacks />
       <SeoSection />
       <FinalCTA
-        title="Ready to harden your infrastructure?"
-        description="Meet directly with a Promisync principal architect—no sales scripts. Leave with a concrete migration, security, or product rollout plan."
+        title="Ready to build, fix, or secure your systems?"
+        description="Talk directly to a senior Promisync engineer, with no sales scripts. Leave with a clear plan for your new product, cloud migration, or security."
         secondary={null}
       />
     </>
