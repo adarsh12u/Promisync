@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Sans, Space_Grotesk, Space_Mono } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PageTransition } from "@/components/layout/page-transition";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { createMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/config/site";
@@ -47,6 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // New pages open at the top instead of smooth-scrolling up to it
+      data-scroll-behavior="smooth"
       className={`${instrumentSans.variable} ${spaceGrotesk.variable} ${spaceMono.variable} h-full`}
       suppressHydrationWarning
     >
@@ -60,7 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col antialiased">
         <ThemeProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <PageTransition>{children}</PageTransition>
           <Footer />
         </ThemeProvider>
       </body>

@@ -6,7 +6,11 @@ export const focusAreas = [
   "RAG & AI Extensions",
   "SaaS & Mobile Apps",
   "SEO & Google Ranking",
+  "Kissa Photobooks",
 ] as const;
+
+/** Topics from people buying a product, who have no engineering team to describe. */
+export const productTopics: readonly string[] = ["Kissa Photobooks"];
 
 export const teamSizes = [
   "1–15 engineers",

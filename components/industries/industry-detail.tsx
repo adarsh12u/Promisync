@@ -2,7 +2,9 @@ import Image from "next/image";
 import { getRelatedIndustries, type Industry } from "@/content/industries";
 import { IndustryCard } from "@/components/industries/industry-card";
 import { DynamicIcon } from "@/components/shared/dynamic-icon";
+import { FaqList } from "@/components/shared/faq-list";
 import { MaterialIcon } from "@/components/shared/material-icon";
+import { SectionIntro } from "@/components/shared/section-intro";
 import { Button } from "@/components/ui/button";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { Container } from "@/components/ui/section";
@@ -29,25 +31,6 @@ const steps = [
       "We test, go live, train your team, and stay available for fixes and improvements.",
   },
 ];
-
-function SectionIntro({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <Reveal className="flex max-w-prose flex-col gap-2">
-      <h2 className="text-balance text-2xl font-semibold leading-[30px] tracking-[-0.25px] text-text-primary md:text-[34px] md:leading-10 md:tracking-[-0.5px]">
-        {title}
-      </h2>
-      <p className="text-pretty text-[15px] leading-6 text-text-secondary">
-        {description}
-      </p>
-    </Reveal>
-  );
-}
 
 export function IndustryDetail({ industry }: { industry: Industry }) {
   return (
@@ -208,24 +191,8 @@ export function IndustryDetail({ industry }: { industry: Industry }) {
               description="Have a different question? Ask us on a call or through the contact page."
             />
           </div>
-          <div className="flex flex-col gap-4 lg:col-span-8">
-            {industry.faqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="group rounded-xl border border-border bg-bg-card shadow-xs"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl p-6 text-base font-semibold leading-6 text-text-primary hover:text-brand-primary [&::-webkit-details-marker]:hidden">
-                  {faq.question}
-                  <MaterialIcon
-                    name="arrow_forward"
-                    className="h-5 w-5 shrink-0 rotate-90 text-brand-primary transition-transform group-open:-rotate-90"
-                  />
-                </summary>
-                <p className="max-w-prose px-6 pb-6 text-pretty text-[15px] leading-6 text-text-secondary">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
+          <div className="lg:col-span-8">
+            <FaqList faqs={industry.faqs} />
           </div>
         </Container>
       </section>

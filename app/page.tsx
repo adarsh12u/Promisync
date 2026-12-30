@@ -1,5 +1,6 @@
 import { LandingHero } from "@/components/home/landing-hero";
 import { CatalogSection } from "@/components/home/catalog-section";
+import { ProductsSection } from "@/components/home/products-section";
 import { IndustryStacks } from "@/components/home/industry-stacks";
 import { SeoSection } from "@/components/home/seo-section";
 import { FinalCTA } from "@/components/home/final-cta";
@@ -9,6 +10,7 @@ export default function HomePage() {
     <>
       <LandingHero />
       <CatalogSection />
+      <ProductsSection />
       <IndustryStacks />
       <SeoSection />
       <FinalCTA

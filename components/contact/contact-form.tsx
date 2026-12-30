@@ -2,7 +2,11 @@
 
 import { useState, type FormEvent } from "react";
 import type { ContactFormData } from "@/lib/validation/contact";
-import { focusAreas, teamSizes } from "@/lib/validation/contact-options";
+import {
+  focusAreas,
+  productTopics,
+  teamSizes,
+} from "@/lib/validation/contact-options";
 import { siteConfig } from "@/lib/config/site";
 import { trackFormSubmission } from "@/lib/analytics";
 import { SlotPicker } from "@/components/contact/slot-picker";
@@ -20,9 +24,14 @@ const focusRing =
 
 export function ContactForm({
   renderedAt,
+  prefill,
 }: {
   renderedAt: number;
+  prefill?: { topic: (typeof focusAreas)[number]; brief: string };
 }) {
+  const firstTopic = prefill?.topic ?? focusAreas[0];
+  const [topic, setTopic] = useState<string>(firstTopic);
+  const isProduct = productTopics.includes(topic);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<FormErrors>({});
   // Counts sent requests; changing the picker's key clears it with the form
@@ -51,6 +60,7 @@ export function ContactForm({
       trackFormSubmission("contact");
       setStatus("success");
       form.reset();
+      setTopic(firstTopic);
       setBookings((count) => count + 1);
     } catch {
       setStatus("error");
@@ -74,22 +84,29 @@ export function ContactForm({
       <fieldset className="flex flex-col gap-2">
         <legend className={legendClass}>1. Primary focus area</legend>
         <div className="flex flex-wrap gap-2">
-          {focusAreas.map((topic, index) => (
+          {focusAreas.map((area) => (
             <label
-              key={topic}
+              key={area}
               className={`relative cursor-pointer rounded-md border border-border bg-bg-secondary px-3.5 py-2 text-xs font-semibold tracking-[0.25px] text-text-primary transition-colors hover:border-brand-primary has-checked:border-brand-primary has-checked:bg-brand-primary has-checked:text-on-brand ${focusRing}`}
             >
               <input
                 type="radio"
                 name="topic"
-                value={topic}
-                defaultChecked={index === 0}
+                value={area}
+                defaultChecked={area === firstTopic}
+                onChange={() => setTopic(area)}
                 className="sr-only"
               />
-              {topic}
+              {area}
             </label>
           ))}
         </div>
+        {isProduct && (
+          <p className="text-[13px] leading-5 text-text-secondary">
+            Tell us about your photos and the book you have in mind. We will go
+            through designs, formats, prices, and delivery with you.
+          </p>
+        )}
       </fieldset>
 
       <SlotPicker
@@ -108,47 +125,54 @@ export function ContactForm({
             required
           />
         </FormField>
-        <FormField label="Work email" htmlFor="email" error={errors.email}>
+        <FormField label={isProduct ? "Email" : "Work email"} htmlFor="email" error={errors.email}>
           <Input
             {...fieldProps("email")}
             type="email"
             autoComplete="email"
-            placeholder="priya@acme.io"
+            placeholder={isProduct ? "priya@example.com" : "priya@acme.io"}
             required
           />
         </FormField>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Company" htmlFor="company" error={errors.company}>
-          <Input
-            {...fieldProps("company")}
-            autoComplete="organization"
-            placeholder="Acme Health"
-          />
-        </FormField>
-        <FormField
-          label="Engineering team size"
-          htmlFor="teamSize"
-          error={errors.teamSize}
-        >
-          <Select {...fieldProps("teamSize")}>
-            {teamSizes.map((size) => (
-              <option key={size}>{size}</option>
-            ))}
-          </Select>
-        </FormField>
-      </div>
+      {!isProduct && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FormField label="Company" htmlFor="company" error={errors.company}>
+            <Input
+              {...fieldProps("company")}
+              autoComplete="organization"
+              placeholder="Acme Health"
+            />
+          </FormField>
+          <FormField
+            label="Engineering team size"
+            htmlFor="teamSize"
+            error={errors.teamSize}
+          >
+            <Select {...fieldProps("teamSize")}>
+              {teamSizes.map((size) => (
+                <option key={size}>{size}</option>
+              ))}
+            </Select>
+          </FormField>
+        </div>
+      )}
 
       <FormField
-        label="Project or infrastructure brief"
+        label={isProduct ? "About your book" : "Project or infrastructure brief"}
         htmlFor="brief"
         error={errors.brief}
       >
         <Textarea
           {...fieldProps("brief")}
-          rows={3}
-          placeholder="Tell us about your current stack, target launch window, or compliance requirements (HIPAA, SOC 2, PCI)..."
+          rows={isProduct ? 7 : 3}
+          defaultValue={prefill?.brief}
+          placeholder={
+            isProduct
+              ? "What is the occasion, roughly how many photos do you have, and when do you need it?"
+              : "Tell us about your current stack, target launch window, or compliance requirements (HIPAA, SOC 2, PCI)..."
+          }
         />
       </FormField>
 
@@ -159,7 +183,9 @@ export function ContactForm({
 
       <div className="flex flex-col justify-between gap-4 border-t border-border pt-2 sm:flex-row sm:items-center">
         <span className="text-[13px] leading-5 text-text-secondary">
-          Mutual NDA available before your consultation.
+          {isProduct
+            ? "No need to send photos yet. We will tell you how."
+            : "Mutual NDA available before your consultation."}
         </span>
         <Button
           type="submit"

@@ -34,7 +34,7 @@ export async function sendConsultationEmail(data: ContactFormData) {
       `Name: ${data.name}`,
       `Email: ${data.email}`,
       `Company: ${data.company || "-"}`,
-      `Team size: ${data.teamSize}`,
+      `Team size: ${data.teamSize || "-"}`,
       `Focus area: ${data.topic}`,
       `Preferred slot: ${slot}`,
       "",

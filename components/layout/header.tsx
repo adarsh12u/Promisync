@@ -23,7 +23,7 @@ export function Header() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-header-bg">
+    <header className="[view-transition-name:site-header] sticky top-0 z-50 border-b border-border bg-header-bg">
       <nav
         className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-4 md:px-6"
         aria-label="Main navigation"
@@ -32,7 +32,7 @@ export function Header() {
           <Logo />
         </Link>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-5 whitespace-nowrap md:flex lg:gap-8">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link

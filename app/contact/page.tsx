@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { createMetadata } from "@/lib/seo/metadata";
 import { fullAddress, siteConfig } from "@/lib/config/site";
 import { ContactForm } from "@/components/contact/contact-form";
+import { PrefilledContactForm } from "@/components/contact/prefilled-contact-form";
 import { MaterialIcon } from "@/components/shared/material-icon";
 import { StatusPill } from "@/components/shared/status-pill";
 import { Container } from "@/components/ui/section";
@@ -29,6 +31,8 @@ const channelMono =
   "font-mono text-[13px] font-bold leading-[18px] tracking-[0.25px]";
 
 export default function ContactPage() {
+  const renderedAt = getRenderTime();
+
   return (
     <section className="py-12 md:py-16">
       <Container className="grid items-start gap-8 lg:grid-cols-12">
@@ -39,12 +43,14 @@ export default function ContactPage() {
               Book a consultation.
             </h1>
             <p className="max-w-prose text-pretty text-[15px] leading-6 text-text-secondary">
-              Select your target domain or IT service, pick a date and
+              Select a service or product, pick a date and
               time, and share your project context. You will meet directly with a
               lead engineer.
             </p>
           </div>
-          <ContactForm renderedAt={getRenderTime()} />
+          <Suspense fallback={<ContactForm renderedAt={renderedAt} />}>
+            <PrefilledContactForm renderedAt={renderedAt} />
+          </Suspense>
         </div>
 
         <aside className="animate-rise flex [animation-delay:150ms] flex-col gap-6 lg:col-span-5">

@@ -22,7 +22,8 @@ export const fullAddress = `${street}, ${city}, ${region}, ${country}`;
 
 export const navLinks = [
   { label: "Services", href: "/services" },
-  { label: "Products", href: "/services#domains" },
+  { label: "Products", href: "/products" },
+  { label: "Kissa Photobooks", href: "/products/kissa" },
   { label: "Industries", href: "/industries" },
 ] as const;
 
@@ -64,6 +65,7 @@ export const footerPages = [
   ...(publishedCaseStudies.length ? [{ label: "Work", href: "/work" }] : []),
   { label: "Insights", href: "/insights" },
   { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
   { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
 ] as const;
